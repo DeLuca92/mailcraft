@@ -298,7 +298,11 @@ fn a_message_with_no_recipients_listed_by_the_ids_isnt_asked_again() {
     let note = messages.iter().find(|m| m.subject == "Note to self").unwrap();
     assert!(note.to.is_empty() && note.cc.is_empty() && !note.cut);
     let state = standin.state();
-    assert_eq!(state.requests.iter().filter(|r| r.operation == "GetItem" && r.body.contains("message:ToRecipients")).count(), 1, "the recipients asked once, with what a list shows");
+    assert_eq!(
+        state.requests.iter().filter(|r| r.operation == "GetItem" && r.body.contains("message:ToRecipients")).count(),
+        1,
+        "the recipients asked once, with what a list shows"
+    );
 }
 
 /// An item the server always refuses (`GetItem` answers it with an error of its own) blocks its
